@@ -1,0 +1,581 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adventure Recovery Sri Lanka</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        :root{
+            --primary:#1b5e20;
+            --secondary:#2e7d32;
+            --accent:#ff8f00;
+            --accent2:#ffb74d;
+            --light:#f5f8f4;
+            --dark:#122118;
+            --gray:#666;
+            --white:#fff;
+            --shadow:0 18px 40px rgba(0,0,0,.15);
+            --radius:18px;
+        }
+
+        html{
+            scroll-behavior:smooth;
+        }
+
+        body{
+            font-family:'Poppins',sans-serif;
+            background:var(--light);
+            color:#222;
+            line-height:1.6;
+        }
+
+        img{
+            width:100%;
+            display:block;
+        }
+
+        a{
+            text-decoration:none;
+        }
+
+        section{
+            padding:90px 8%;
+        }
+
+        /* ===================== HERO ===================== */
+
+        .hero{
+            min-height:100vh;
+            background:
+                linear-gradient(rgba(8,30,20,.45),rgba(8,30,20,.55)),
+                url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=80");
+            background-size:cover;
+            background-position:center;
+            display:flex;
+            align-items:center;
+        }
+
+        .hero-content{
+            max-width:760px;
+            color:white;
+        }
+
+        .hero h1{
+            font-size:clamp(2.7rem,7vw,5rem);
+            line-height:1.1;
+            margin-bottom:20px;
+            font-weight:800;
+        }
+
+        .hero p{
+            font-size:1.2rem;
+            max-width:650px;
+            margin-bottom:35px;
+            color:#f3f3f3;
+        }
+
+        .btn{
+            display:inline-block;
+            background:linear-gradient(135deg,var(--accent),var(--accent2));
+            color:white;
+            padding:16px 34px;
+            border-radius:999px;
+            font-weight:600;
+            transition:.35s;
+            box-shadow:0 15px 30px rgba(255,143,0,.35);
+        }
+
+        .btn:hover{
+            transform:translateY(-4px) scale(1.04);
+            box-shadow:0 22px 40px rgba(255,143,0,.45);
+        }
+
+        /* ===================== TITLE ===================== */
+
+        .section-title{
+            text-align:center;
+            margin-bottom:55px;
+        }
+
+        .section-title h2{
+            font-size:2.3rem;
+            color:var(--primary);
+            margin-bottom:12px;
+        }
+
+        .section-title p{
+            color:var(--gray);
+            max-width:700px;
+            margin:auto;
+        }
+
+        /* ===================== BLOG GRID ===================== */
+
+        .blog-grid{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:30px;
+        }
+
+        .card{
+            background:white;
+            border-radius:var(--radius);
+            overflow:hidden;
+            box-shadow:var(--shadow);
+            transition:.35s;
+        }
+
+        .card:hover{
+            transform:translateY(-10px);
+        }
+
+        .card img{
+            height:240px;
+            object-fit:cover;
+        }
+
+        .card-content{
+            padding:25px;
+        }
+
+        .card h3{
+            color:var(--primary);
+            margin-bottom:12px;
+            font-size:1.4rem;
+        }
+
+        .card p{
+            color:var(--gray);
+            margin-bottom:20px;
+        }
+
+        .read-more{
+            color:var(--secondary);
+            font-weight:600;
+            transition:.3s;
+        }
+
+        .read-more:hover{
+            color:var(--accent);
+            letter-spacing:.5px;
+        }
+
+        /* ===================== SERVICES ===================== */
+
+        .services{
+            background:linear-gradient(135deg,#dcedc8,#f1f8e9);
+        }
+
+        .service-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+            gap:30px;
+        }
+
+        .service-card{
+            background:white;
+            border-radius:20px;
+            padding:40px 30px;
+            text-align:center;
+            position:relative;
+            transition:.35s;
+            box-shadow:var(--shadow);
+        }
+
+        .service-card:hover{
+            transform:translateY(-8px);
+        }
+
+        .icon{
+            font-size:58px;
+            margin-bottom:20px;
+        }
+
+        .badge{
+            position:absolute;
+            top:18px;
+            right:18px;
+            background:var(--accent);
+            color:white;
+            padding:6px 12px;
+            border-radius:30px;
+            font-size:.75rem;
+            font-weight:600;
+        }
+
+        /* ===================== ABOUT ===================== */
+
+        .about{
+            display:grid;
+            grid-template-columns:280px 1fr;
+            gap:50px;
+            align-items:center;
+        }
+
+        .about img{
+            width:250px;
+            height:250px;
+            border-radius:50%;
+            object-fit:cover;
+            border:8px solid white;
+            box-shadow:var(--shadow);
+            margin:auto;
+        }
+
+        .about h2{
+            color:var(--primary);
+            margin-bottom:15px;
+            font-size:2.2rem;
+        }
+
+        .about p{
+            color:var(--gray);
+            margin-bottom:15px;
+        }
+
+        /* ===================== FOOTER ===================== */
+
+        footer{
+            background:var(--dark);
+            color:#ddd;
+            padding:60px 8% 30px;
+        }
+
+        .footer-grid{
+            display:grid;
+            grid-template-columns:1.2fr 1fr;
+            gap:60px;
+        }
+
+        .footer-links{
+            display:flex;
+            gap:18px;
+            flex-wrap:wrap;
+            margin-top:20px;
+        }
+
+        .footer-links a{
+            color:#ddd;
+            transition:.3s;
+        }
+
+        .footer-links a:hover{
+            color:var(--accent2);
+        }
+
+        .newsletter{
+            display:flex;
+            gap:12px;
+            flex-wrap:wrap;
+            margin-top:20px;
+        }
+
+        .newsletter input{
+            flex:1;
+            min-width:220px;
+            padding:14px 16px;
+            border:none;
+            border-radius:50px;
+            outline:none;
+        }
+
+        .newsletter button{
+            border:none;
+            background:var(--accent);
+            color:white;
+            padding:14px 28px;
+            border-radius:50px;
+            cursor:pointer;
+            font-weight:600;
+            transition:.3s;
+        }
+
+        .newsletter button:hover{
+            background:#ff9800;
+            transform:translateY(-2px);
+        }
+
+        .copyright{
+            margin-top:45px;
+            text-align:center;
+            color:#999;
+            border-top:1px solid rgba(255,255,255,.08);
+            padding-top:20px;
+            font-size:.95rem;
+        }
+
+        /* ===================== RESPONSIVE ===================== */
+
+        @media(max-width:980px){
+
+            .blog-grid{
+                grid-template-columns:1fr;
+            }
+
+            .about{
+                grid-template-columns:1fr;
+                text-align:center;
+            }
+
+            .footer-grid{
+                grid-template-columns:1fr;
+            }
+
+            section{
+                padding:70px 7%;
+            }
+        }
+
+        @media(max-width:600px){
+
+            .hero h1{
+                font-size:2.8rem;
+            }
+
+            .hero p{
+                font-size:1rem;
+            }
+
+            .btn{
+                width:100%;
+                text-align:center;
+            }
+
+            .newsletter{
+                flex-direction:column;
+            }
+
+            .newsletter button{
+                width:100%;
+            }
+
+            .newsletter input{
+                width:100%;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- HERO -->
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Discover the Wild Beauty of Sri Lanka</h1>
+
+            <p>
+                Explore breathtaking mountains, hidden waterfalls, ancient forest trails,
+                and unforgettable adventures across the Pearl of the Indian Ocean.
+            </p>
+
+            <a href="#blogs" class="btn">Read Latest Adventures</a>
+        </div>
+    </section>
+
+    <!-- BLOGS -->
+
+    <section id="blogs">
+
+        <div class="section-title">
+            <h2>Latest Adventure Stories</h2>
+            <p>
+                Discover inspiring hiking destinations, untouched villages,
+                and world-class trekking experiences throughout Sri Lanka.
+            </p>
+        </div>
+
+        <div class="blog-grid">
+
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80" alt="Knuckles Mountain Range">
+
+                <div class="card-content">
+                    <h3>Knuckles Mountain Range</h3>
+
+                    <p>
+                        Wander through misty cloud forests, cascading waterfalls,
+                        and panoramic mountain viewpoints in one of Sri Lanka's
+                        most spectacular UNESCO landscapes.
+                    </p>
+
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80" alt="Meemure">
+
+                <div class="card-content">
+                    <h3>Meemure</h3>
+
+                    <p>
+                        Journey into Sri Lanka's most isolated village,
+                        where lush mountains, rivers, and authentic rural life
+                        create an unforgettable escape.
+                    </p>
+
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=80" alt="The Pekoe Trail">
+
+                <div class="card-content">
+                    <h3>The Pekoe Trail</h3>
+
+                    <p>
+                        Experience Sri Lanka's iconic long-distance hiking trail
+                        through tea plantations, charming villages, forests,
+                        and stunning highland scenery.
+                    </p>
+
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- SERVICES -->
+
+    <section class="services">
+
+        <div class="section-title">
+            <h2>More Adventures Are Coming</h2>
+            <p>
+                We're building exciting services to make your Sri Lankan journey
+                even easier and more memorable.
+            </p>
+        </div>
+
+        <div class="service-grid">
+
+            <div class="service-card">
+
+                <span class="badge">Coming Soon</span>
+
+                <div class="icon">🥾</div>
+
+                <h3>Hire a Local Guide</h3>
+
+                <p>
+                    Connect with experienced local guides for authentic hiking,
+                    wildlife, photography, and cultural experiences.
+                </p>
+
+            </div>
+
+            <div class="service-card">
+
+                <span class="badge">Coming Soon</span>
+
+                <div class="icon">🏨</div>
+
+                <h3>Book Your Hotel</h3>
+
+                <p>
+                    Easily reserve eco-lodges, mountain cabins,
+                    luxury resorts, and boutique stays across Sri Lanka.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT -->
+
+    <section>
+
+        <div class="about">
+
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80" alt="Explorer">
+
+            <div>
+
+                <h2>About the Explorer</h2>
+
+                <p>
+                    Every trail tells a story. My passion is exploring Sri Lanka's
+                    hidden landscapes—from misty mountain peaks and rainforest
+                    waterfalls to remote villages and scenic trekking routes.
+                </p>
+
+                <p>
+                    Through this platform, I hope to inspire travelers from around
+                    the world to experience the island responsibly while protecting
+                    its extraordinary natural beauty.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-grid">
+
+            <div>
+
+                <h2>Adventure Recovery Sri Lanka</h2>
+
+                <p style="margin-top:15px;">
+                    Inspiring unforgettable adventures through Sri Lanka's
+                    mountains, forests, waterfalls, and hidden natural wonders.
+                </p>
+
+                <div class="footer-links">
+                    <a href="#">Facebook</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">YouTube</a>
+                    <a href="#">X</a>
+                </div>
+
+            </div>
+
+            <div>
+
+                <h2>Join Our Newsletter</h2>
+
+                <p style="margin-top:15px;">
+                    Receive new adventure stories, hiking guides,
+                    and travel inspiration straight to your inbox.
+                </p>
+
+                <form class="newsletter">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 Adventure Recovery Sri Lanka. All Rights Reserved.
+        </div>
+
+    </footer>
+
+</body>
+</html>
+```
